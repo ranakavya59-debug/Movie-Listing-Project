@@ -10,14 +10,16 @@ function Movies() {
   const [sort, setSort] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-const user = JSON.parse(localStorage.getItem("user"));
-const currentUserRole = user?.role;
 
-const [title, setTitle] = useState("");
-const [newGenre, setNewGenre] = useState("");
-const [newRating, setNewRating] = useState("");
-const [releaseYear, setReleaseYear] = useState("");
-const [posterUrl, setPosterUrl] = useState("");
+  const user = JSON.parse(localStorage.getItem("user"));
+  const currentUserRole = user?.role;
+
+  const [title, setTitle] = useState("");
+  const [newGenre, setNewGenre] = useState("");
+  const [newRating, setNewRating] = useState("");
+  const [releaseYear, setReleaseYear] = useState("");
+  const [posterUrl, setPosterUrl] = useState("");
+
   const fetchMovies = () => {
     fetch(
       `http://localhost:5000/movies?search=${search}&genre=${genre}&rating=${rating}&sort=${sort}&page=${page}`
@@ -29,38 +31,40 @@ const [posterUrl, setPosterUrl] = useState("");
       })
       .catch((err) => console.log(err));
   };
-const addMovie = async () => {
-  try {
-    const response = await fetch("http://localhost:5000/movies", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title,
-        genre: newGenre,
-        rating: Number(newRating),
-        releaseYear: Number(releaseYear),
-        posterUrl,
-      }),
-    });
 
-    const data = await response.json();
+  const addMovie = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/movies", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title,
+          genre: newGenre,
+          rating: Number(newRating),
+          releaseYear: Number(releaseYear),
+          posterUrl,
+        }),
+      });
 
-    alert(data.message);
+      const data = await response.json();
 
-    setTitle("");
-    setNewGenre("");
-    setNewRating("");
-    setReleaseYear("");
-    setPosterUrl("");
+      alert(data.message);
 
-    fetchMovies();
-  } catch (error) {
-    console.log(error);
-    alert("Something went wrong");
-  }
-};
+      setTitle("");
+      setNewGenre("");
+      setNewRating("");
+      setReleaseYear("");
+      setPosterUrl("");
+
+      fetchMovies();
+    } catch (error) {
+      console.log(error);
+      alert("Something went wrong");
+    }
+  };
+
   useEffect(() => {
     fetchMovies();
   }, [search, genre, rating, sort, page]);
@@ -68,55 +72,58 @@ const addMovie = async () => {
   return (
     <div className="movie-container">
       <h1>🎬 Movie Listing App</h1>
+
+      <h3 style={{ color: "white", marginBottom: "20px" }}>
+        Welcome, {user ? user.name : "Guest"} 👋
+      </h3>
+
       {currentUserRole === "admin" && (
-  <div
-    style={{
-      background: "#1f2937",
-      padding: "20px",
-      borderRadius: "10px",
-      marginBottom: "20px",
-    }}
-  >
-    <h2>Add Movie</h2>
+        <div
+          style={{
+            background: "#1f2937",
+            padding: "20px",
+            borderRadius: "10px",
+            marginBottom: "20px",
+          }}
+        >
+          <h2>Add Movie</h2>
 
-    <input
-      placeholder="Movie Title"
-      value={title}
-      onChange={(e) => setTitle(e.target.value)}
-    />
+          <input
+            placeholder="Movie Title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
 
-    <input
-      placeholder="Genre"
-      value={newGenre}
-      onChange={(e) => setNewGenre(e.target.value)}
-    />
+          <input
+            placeholder="Genre"
+            value={newGenre}
+            onChange={(e) => setNewGenre(e.target.value)}
+          />
 
-    <input
-      placeholder="Rating"
-      value={newRating}
-      onChange={(e) => setNewRating(e.target.value)}
-    />
+          <input
+            placeholder="Rating"
+            value={newRating}
+            onChange={(e) => setNewRating(e.target.value)}
+          />
 
-    <input
-      placeholder="Release Year"
-      value={releaseYear}
-      onChange={(e) => setReleaseYear(e.target.value)}
-    />
+          <input
+            placeholder="Release Year"
+            value={releaseYear}
+            onChange={(e) => setReleaseYear(e.target.value)}
+          />
 
-    <input
-      placeholder="Poster URL"
-      value={posterUrl}
-      onChange={(e) => setPosterUrl(e.target.value)}
-    />
+          <input
+            placeholder="Poster URL"
+            value={posterUrl}
+            onChange={(e) => setPosterUrl(e.target.value)}
+          />
 
-    <br />
-    <br />
+          <br />
+          <br />
 
-    <button onClick={addMovie}>
-      ➕ Add Movie
-    </button>
-  </div>
-)}
+          <button onClick={addMovie}>➕ Add Movie</button>
+        </div>
+      )}
 
       <div
         style={{
@@ -164,10 +171,7 @@ const addMovie = async () => {
           <option value="9">9+</option>
         </select>
 
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
+        <select value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="">Sort</option>
           <option value="titleAsc">Movie A-Z</option>
           <option value="titleDesc">Movie Z-A</option>

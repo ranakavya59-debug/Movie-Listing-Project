@@ -16,17 +16,17 @@ function App() {
         }}
       >
         <Link to="/">Movies</Link>
-<Link to="/signup">Signup</Link>
-<Link to="/login">Login</Link>
-<Link to="/favourites">❤️ Favourites</Link>
+        <Link to="/signup">Signup</Link>
+        <Link to="/login">Login</Link>
+        <Link to="/favourites">❤️ Favourites</Link>
       </nav>
 
       <Routes>
         <Route path="/" element={<Movies />} />
-<Route path="/signup" element={<Signup />} />
-<Route path="/login" element={<Login />} />
-<Route path="/movie/:id" element={<MoviePage />} />
-<Route path="/favourites" element={<FavouriteMovies />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/movie/:id" element={<MoviePage />} />
+        <Route path="/favourites" element={<FavouriteMovies />} />
       </Routes>
     </BrowserRouter>
   );

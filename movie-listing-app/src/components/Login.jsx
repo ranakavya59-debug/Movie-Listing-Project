@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const inputStyle = {
   width: "100%",
@@ -23,6 +24,8 @@ const buttonStyle = {
 };
 
 function Login() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -46,8 +49,7 @@ function Login() {
 
         alert("Login Successful");
 
-        setEmail("");
-        setPassword("");
+        navigate("/");
       } else {
         alert(data.message);
       }
@@ -102,10 +104,7 @@ function Login() {
           style={inputStyle}
         />
 
-        <button
-          onClick={handleLogin}
-          style={buttonStyle}
-        >
+        <button onClick={handleLogin} style={buttonStyle}>
           Login
         </button>
       </div>
