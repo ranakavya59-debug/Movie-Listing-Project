@@ -4,7 +4,7 @@ function FavouriteMovies() {
   const [movies, setMovies] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/users/63acfb5794c61c713056f128/favourites")
+    fetch("https://movie-backend-hczm.onrender.com/users/63acfb5794c61c713056f128/favourites")
       .then((response) => response.json())
       .then((data) => setMovies(data))
       .catch((error) => console.log(error));

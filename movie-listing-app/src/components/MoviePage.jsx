@@ -6,7 +6,7 @@ function MoviePage() {
   const [movie, setMovie] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/movies/${id}`)
+    fetch(`https://movie-backend-hczm.onrender.com/movies/${id}`)
       .then((response) => response.json())
       .then((data) => setMovie(data))
       .catch((error) => console.log(error));
