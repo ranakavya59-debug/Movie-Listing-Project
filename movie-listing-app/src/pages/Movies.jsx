@@ -29,7 +29,7 @@ function Movies() {
         setMovies(data.movies);
         setTotalPages(data.totalPages);
       })
-      .catch((err) => console.log(err));
+      .catch((err) => console.error(err));
   };
 
   const addMovie = async () => {
@@ -60,7 +60,7 @@ function Movies() {
 
       fetchMovies();
     } catch (error) {
-      console.log(error);
+      console.error(error);
       alert("Something went wrong");
     }
   };
@@ -71,117 +71,187 @@ function Movies() {
 
   return (
     <div className="movie-container">
-      <h1>🎬 Movie Listing App</h1>
+  <h1
+    style={{
+      fontSize: "48px",
+      fontWeight: "700",
+      color: "#ffffff",
+      marginBottom: "8px",
+      textAlign: "center",
+      letterSpacing: "1px",
+    }}
+  >
+    🎬 MovieHub
+  </h1>
 
-      <h3 style={{ color: "white", marginBottom: "20px" }}>
-        Welcome, {user ? user.name : "Guest"} 👋
-      </h3>
+  <p
+    style={{
+      color: "#94a3b8",
+      fontSize: "18px",
+      textAlign: "center",
+      marginBottom: "28px",
+    }}
+  >
+    Discover your next favourite movie.
+  </p>
 
-      {currentUserRole === "admin" && (
-        <div
-          style={{
-            background: "#1f2937",
-            padding: "20px",
-            borderRadius: "10px",
-            marginBottom: "20px",
-          }}
-        >
-          <h2>Add Movie</h2>
+  <h3
+    style={{
+      color: "#ffffff",
+      marginBottom: "20px",
+      textAlign: "center",
+    }}
+  >
+    Welcome, <span style={{ color: "#3b82f6" }}>{user ? user.name : "Guest"}</span> 👋
+  </h3>
 
-          <input
-            placeholder="Movie Title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-          />
+  {currentUserRole === "admin" && (
+    <div
+      style={{
+        background: "#1f2937",
+        padding: "20px",
+        borderRadius: "12px",
+        marginBottom: "30px",
+        boxShadow: "0 10px 25px rgba(0,0,0,.25)",
+      }}
+    >
+      <h2 style={{ color: "white", marginBottom: "20px" }}>
+        ➕ Add Movie
+      </h2>
 
-          <input
-            placeholder="Genre"
-            value={newGenre}
-            onChange={(e) => setNewGenre(e.target.value)}
-          />
+      <input
+        placeholder="Movie Title"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
 
-          <input
-            placeholder="Rating"
-            value={newRating}
-            onChange={(e) => setNewRating(e.target.value)}
-          />
+      <input
+        placeholder="Genre"
+        value={newGenre}
+        onChange={(e) => setNewGenre(e.target.value)}
+      />
 
-          <input
-            placeholder="Release Year"
-            value={releaseYear}
-            onChange={(e) => setReleaseYear(e.target.value)}
-          />
+      <input
+        placeholder="Rating"
+        value={newRating}
+        onChange={(e) => setNewRating(e.target.value)}
+      />
 
-          <input
-            placeholder="Poster URL"
-            value={posterUrl}
-            onChange={(e) => setPosterUrl(e.target.value)}
-          />
+      <input
+        placeholder="Release Year"
+        value={releaseYear}
+        onChange={(e) => setReleaseYear(e.target.value)}
+      />
 
-          <br />
-          <br />
+      <input
+        placeholder="Poster URL"
+        value={posterUrl}
+        onChange={(e) => setPosterUrl(e.target.value)}
+      />
 
-          <button onClick={addMovie}>➕ Add Movie</button>
-        </div>
-      )}
+      <br />
+      <br />
 
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: "10px",
-          flexWrap: "wrap",
-          marginBottom: "25px",
-        }}
-      >
-        <input
-          type="text"
-          placeholder="Search Movie..."
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-        />
+      <button onClick={addMovie}>➕ Add Movie</button>
+    </div>
+  )}
 
-        <select
-          value={genre}
-          onChange={(e) => {
-            setGenre(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All Genres</option>
-          <option value="Action">Action</option>
-          <option value="Crime">Crime</option>
-          <option value="Sci-Fi">Sci-Fi</option>
-          <option value="Drama">Drama</option>
-        </select>
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      gap: "18px",
+      flexWrap: "wrap",
+      marginBottom: "40px",
+      background: "#1e293b",
+      padding: "20px",
+      borderRadius: "16px",
+      boxShadow: "0 10px 30px rgba(0,0,0,.3)",
+    }}
+  >
+    <input
+      type="text"
+      placeholder="🔍 Search Movie..."
+      value={search}
+      onChange={(e) => {
+        setSearch(e.target.value);
+        setPage(1);
+      }}
+      style={{
+        padding: "14px",
+        width: "300px",
+        borderRadius: "12px",
+        border: "1px solid #334155",
+        background: "#0f172a",
+        color: "white",
+        fontSize: "16px",
+      }}
+    />
 
-        <select
-          value={rating}
-          onChange={(e) => {
-            setRating(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All Ratings</option>
-          <option value="7">7+</option>
-          <option value="8">8+</option>
-          <option value="9">9+</option>
-        </select>
+    <select
+      value={genre}
+      onChange={(e) => {
+        setGenre(e.target.value);
+        setPage(1);
+      }}
+      style={{
+        padding: "14px",
+        borderRadius: "12px",
+        border: "1px solid #334155",
+        background: "#0f172a",
+        color: "white",
+        fontSize: "16px",
+      }}
+    >
+      <option value="">All Genres</option>
+      <option value="Action">Action</option>
+      <option value="Crime">Crime</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Drama">Drama</option>
+    </select>
 
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="">Sort</option>
-          <option value="titleAsc">Movie A-Z</option>
-          <option value="titleDesc">Movie Z-A</option>
-          <option value="ratingHigh">Rating High-Low</option>
-          <option value="ratingLow">Rating Low-High</option>
-          <option value="yearNew">Newest</option>
-          <option value="yearOld">Oldest</option>
-        </select>
-      </div>
+    <select
+      value={rating}
+      onChange={(e) => {
+        setRating(e.target.value);
+        setPage(1);
+      }}
+      style={{
+        padding: "14px",
+        borderRadius: "12px",
+        border: "1px solid #334155",
+        background: "#0f172a",
+        color: "white",
+        fontSize: "16px",
+      }}
+    >
+      <option value="">All Ratings</option>
+      <option value="7">7+</option>
+      <option value="8">8+</option>
+      <option value="9">9+</option>
+    </select>
 
+    <select
+      value={sort}
+      onChange={(e) => setSort(e.target.value)}
+      style={{
+        padding: "14px",
+        borderRadius: "12px",
+        border: "1px solid #334155",
+        background: "#0f172a",
+        color: "white",
+        fontSize: "16px",
+      }}
+    >
+      <option value="">Sort</option>
+      <option value="titleAsc">Movie A-Z</option>
+      <option value="titleDesc">Movie Z-A</option>
+      <option value="ratingHigh">Rating High-Low</option>
+      <option value="ratingLow">Rating Low-High</option>
+      <option value="yearNew">Newest</option>
+      <option value="yearOld">Oldest</option>
+    </select>
+  </div>
       <div className="movies-grid">
         {movies.length > 0 ? (
           movies.map((movie) => (
