@@ -9,7 +9,7 @@ function MovieCard({ id, title, year, genre, rating, poster }) {
   const addFavourite = async () => {
     try {
       const response = await fetch(
-        `http://localhost:5000/users/63acfb5794c61c713056f128/favourites/${id}`,
+        `https://movie-backend-hczm.onrender.com/users/63acfb5794c61c713056f128/favourites/${id}`,
         {
           method: "POST",
         }
@@ -32,7 +32,7 @@ function MovieCard({ id, title, year, genre, rating, poster }) {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/movies/${id}`,
+        `https://movie-backend-hczm.onrender.com/movies/${id}`,
         {
           method: "DELETE",
         }

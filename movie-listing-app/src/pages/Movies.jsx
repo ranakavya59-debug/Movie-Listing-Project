@@ -22,7 +22,7 @@ function Movies() {
 
   const fetchMovies = () => {
     fetch(
-      `http://localhost:5000/movies?search=${search}&genre=${genre}&rating=${rating}&sort=${sort}&page=${page}`
+      `https://movie-backend-hczm.onrender.com/movies?search=${search}&genre=${genre}&rating=${rating}&sort=${sort}&page=${page}`
     )
       .then((res) => res.json())
       .then((data) => {
@@ -34,7 +34,7 @@ function Movies() {
 
   const addMovie = async () => {
     try {
-      const response = await fetch("http://localhost:5000/movies", {
+      const response = await fetch("https://movie-backend-hczm.onrender.com/movies", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
