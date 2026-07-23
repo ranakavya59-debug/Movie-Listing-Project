@@ -9,11 +9,11 @@ function MovieCard({ id, title, year, genre, rating, poster }) {
   const addFavourite = async () => {
     try {
       const response = await fetch(
-        `https://movie-backend-hczm.onrender.com/users/63acfb5794c61c713056f128/favourites/${id}`,
-        {
-          method: "POST",
-        }
-      );
+  `https://movie-backend-hczm.onrender.com/users/${user._id}/favourites/${id}`,
+  {
+    method: "POST",
+  }
+);
 
       const data = await response.json();
       alert(data.message);
